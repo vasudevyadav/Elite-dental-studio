@@ -3,6 +3,10 @@
 export const siteRedirects = [
   // /locations/:slug -> /:slug is handled generically in next.config.ts (any slug the API returns).
   {
+    source: "/best-dental-clinic-in-coimbatore",
+    destination: "/coimbatore",
+  },
+  {
     source: "/service/clear-aligners-treatment",
     destination: "/service/clear-aligners",
   },
