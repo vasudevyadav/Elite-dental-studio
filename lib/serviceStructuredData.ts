@@ -1,9 +1,12 @@
+import { coimbatoreServiceStructuredData } from "./coimbatoreServiceStructuredData";
+
 export type ServiceStructuredData = {
   "@context": "https://schema.org";
   "@graph": Record<string, unknown>[];
 };
 
 export const serviceStructuredData: Record<string, ServiceStructuredData> = {
+  ...coimbatoreServiceStructuredData,
   "laser-dentistry": {
     "@context": "https://schema.org",
     "@graph": [
