@@ -6,13 +6,14 @@ import { openConsultationPopup } from "@/lib/consultationPopup";
 
 const HOME_SLIDES = [
   {
-    img: "/home/Home Page Banner 02_3.jpg",
+    img: "/home/home-desktop-banner-100kb.webp",
+    desktopUnoptimized: true,
     mobileImg: "/home/elite mob-2 copy (1).jpg",
     alt: "Six years of specialist-led dental care at Elite Dental Studio",
   },
 ];
 
-type HeroSlide = { img: string; mobileImg?: string; alt: string };
+type HeroSlide = { img: string; mobileImg?: string; desktopUnoptimized?: boolean; alt: string };
 
 type HeroSectionProps = {
   slides?: HeroSlide[];
@@ -27,10 +28,11 @@ type HeroSectionProps = {
 function ResponsiveHeroImage({ slide, highPriority }: { slide: HeroSlide; highPriority: boolean }) {
   const common = { alt: slide.alt, sizes: "100vw", quality: 60 } as const;
   const {
-    props: { srcSet: desktopSrcSet },
+    props: { srcSet: desktopSrcSet, src: desktopSrc },
   } = getImageProps({
     ...common,
     src: slide.img,
+    unoptimized: slide.desktopUnoptimized,
     width: 2056,
     height: 964,
   });
@@ -45,7 +47,7 @@ function ResponsiveHeroImage({ slide, highPriority }: { slide: HeroSlide; highPr
 
   return (
     <picture>
-      <source media="(min-width: 1024px)" srcSet={desktopSrcSet} />
+      <source media="(min-width: 1024px)" srcSet={desktopSrcSet ?? desktopSrc} />
       <source media="(max-width: 1023px)" srcSet={mobileSrcSet} />
       <img
         {...mobileProps}
