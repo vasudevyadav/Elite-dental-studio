@@ -7,7 +7,7 @@ import { openConsultationPopup } from "@/lib/consultationPopup";
 const HOME_SLIDES = [
   {
     img: "/home/Home Page Banner 02_3.jpg",
-    mobileImg: "/home/elite mob-2 copy.jpg",
+    mobileImg: "/home/elite mob-2 copy (1).jpg",
     alt: "Six years of specialist-led dental care at Elite Dental Studio",
   },
 ];
