@@ -7,6 +7,10 @@ export const siteRedirects = [
     destination: "/coimbatore",
   },
   {
+    source: "/best-dental-clinic-in-kannur",
+    destination: "/kannur",
+  },
+  {
     source: "/service/clear-aligners-treatment",
     destination: "/service/clear-aligners",
   },
