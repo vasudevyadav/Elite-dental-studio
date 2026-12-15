@@ -4,6 +4,7 @@ import { getContent, type ClinicRef, type DoctorsData } from "@/lib/contentApi";
 import { getServices } from "@/lib/servicesApi";
 import { absoluteUrl } from "@/lib/siteUrl";
 import { isHiddenDoctor } from "@/lib/doctorVisibility";
+import { siteRedirects } from "@/lib/siteRedirects";
 
 const staticPaths = [
   "/",
@@ -59,6 +60,9 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     .filter((doctor) => !isHiddenDoctor(doctor))
     .forEach((doctor) => paths.set(doctor.profileUrl || `/doctors/${doctor.slug}`, undefined));
   locationsData.items.forEach((location) => paths.set(`/${location.slug}`, undefined));
+
+  // Redirecting legacy URLs are not canonical and must not be advertised to crawlers.
+  siteRedirects.forEach(({ source }) => paths.delete(source));
 
   const urls = Array.from(paths)
     .map(([path, lastModified]) => {
