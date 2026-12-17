@@ -11,6 +11,10 @@ export const siteRedirects = [
     destination: "/kannur",
   },
   {
+    source: "/best-dental-clinic-in-calicut",
+    destination: "/calicut",
+  },
+  {
     source: "/service/clear-aligners-treatment",
     destination: "/service/clear-aligners",
   },
