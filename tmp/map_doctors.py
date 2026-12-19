@@ -12,7 +12,7 @@ WP_NAMES = [
     "Dr. Theertha Raveendran", "Dr. Raihan Shanil", "Dr. Sidharth Manoj",
     "Dr. Vidhya Vijayan M.C", "Dr. Krishnapriya", "Dr. Ruby Rehman",
     "Dr. Fasil Pulparambil", "Dr. Sreenath N", "Dr. Sandhya Paul", "Dr. Henna Saeed",
-    "Dr. Narmada Murali", "Dr.Shahin Ali T", "Dr. Sruthi MC", "Dr. Mevin George Varghese",
+    "Dr. Narmada Murali", "Dr.Shahin Ali T", "Dr. Mevin George Varghese",
     "Dr. Jewel Jose", "Dr .Akhila Menon", "Dr. Theertha Dinesh", "Dr. Aswathi Balan",
     "Dr. Sreelakshmi viswanath", "Dr. Kiran CV", "Dr. Sruthi vijayan", "Dr. Appu mohan",
     "Dr. Fathima Naja", "Dr. Aswathy Babu", "Dr. Aysha Fidha", "Dr. Vipin Viswanath",
