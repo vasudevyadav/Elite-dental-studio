@@ -237,7 +237,7 @@ export default function InternationalPatientsPage() {
                 <MailIcon /> Send treatment enquiry
               </a>
               <a
-                href="https://wa.me/919048611911"
+                href="https://wa.me/918086887772"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-center text-sm font-bold backdrop-blur transition hover:bg-white hover:text-[#174e53]"
