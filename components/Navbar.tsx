@@ -576,7 +576,7 @@ export default function Navbar() {
                       key={label}
                       href={href}
                       onClick={closeMenus}
-                      className="smooth-hover hover-lift hover:border-dent-accent focus:ring-dent-accent flex items-center gap-3 rounded-xl border border-[#d5ecea] bg-[#f7fcfb] px-3 py-3 text-sm font-semibold text-[#285f64] hover:bg-[#eaf9f7] focus:ring-2 focus:outline-none"
+                      className="smooth-hover hover-lift hover:border-dent-accent focus:ring-dent-accent flex items-center gap-3 rounded-xl border border-[#d5ecea] bg-[#f7fcfb] px-3 py-3 text-xs font-semibold text-[#285f64] hover:bg-[#eaf9f7] focus:ring-2 focus:outline-none"
                     >
                       <Image
                         src={img}

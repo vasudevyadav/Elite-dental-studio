@@ -1,6 +1,19 @@
+import { useState } from "react";
+
 import { openConsultationPopup } from "@/lib/consultationPopup";
 
-const whatsappUrl = "https://wa.me/919633680999";
+const whatsappContacts = [
+  {
+    location: "Coimbatore",
+    number: "+91 96337 04999",
+    url: "https://wa.me/919633704999",
+  },
+  {
+    location: "Kerala",
+    number: "+91 87146 08885",
+    url: "https://wa.me/918714608885",
+  },
+];
 
 function WhatsAppIcon() {
   return (
@@ -34,6 +47,8 @@ function PhoneIcon() {
 }
 
 export default function ContactActions({ hidden = false }: { hidden?: boolean }) {
+  const [whatsappOpen, setWhatsappOpen] = useState(false);
+
   return (
     <div className={hidden ? "pointer-events-none invisible" : ""} inert={hidden}>
       <a
@@ -44,16 +59,17 @@ export default function ContactActions({ hidden = false }: { hidden?: boolean })
       >
         <PhoneIcon />
       </a>
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Message Elite Dental Studio on WhatsApp at +91 96336 80999"
-        title="WhatsApp Elite Dental Studio: +91 96336 80999"
+      <button
+        type="button"
+        onClick={() => setWhatsappOpen(true)}
+        aria-label="Choose an Elite Dental Studio location to message on WhatsApp"
+        aria-haspopup="dialog"
+        aria-expanded={whatsappOpen}
+        title="Choose a location to message on WhatsApp"
         className="fixed right-6 bottom-6 z-30 hidden h-14 w-14 items-center justify-center rounded-full bg-[#128c4a] text-white shadow-lg transition-colors hover:bg-[#0d713b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#128c4a] md:flex"
       >
         <WhatsAppIcon />
-      </a>
+      </button>
       <nav
         aria-label="Quick contact"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[#dceeed] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(12,54,58,0.12)] md:hidden"
@@ -67,16 +83,17 @@ export default function ContactActions({ hidden = false }: { hidden?: boolean })
             <PhoneIcon />
             Call
           </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Message Elite Dental Studio on WhatsApp at +91 96336 80999"
+          <button
+            type="button"
+            onClick={() => setWhatsappOpen(true)}
+            aria-label="Choose an Elite Dental Studio location to message on WhatsApp"
+            aria-haspopup="dialog"
+            aria-expanded={whatsappOpen}
             className="flex items-center justify-center gap-1 rounded-xl bg-[#128c4a] text-xs font-semibold text-white transition-colors hover:bg-[#0d713b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128c4a] sm:gap-2 sm:text-sm"
           >
             <WhatsAppIcon />
             WhatsApp
-          </a>
+          </button>
           <button
             type="button"
             aria-label="Book an appointment"
@@ -100,6 +117,54 @@ export default function ContactActions({ hidden = false }: { hidden?: boolean })
           </button>
         </div>
       </nav>
+      {whatsappOpen && (
+        <div className="fixed inset-0 z-40" role="presentation">
+          <button
+            type="button"
+            aria-label="Close WhatsApp location options"
+            className="absolute inset-0 bg-[#073b3f]/25"
+            onClick={() => setWhatsappOpen(false)}
+          />
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="whatsapp-location-title"
+            className="absolute right-3 bottom-[88px] left-3 rounded-2xl bg-white p-4 shadow-2xl md:right-6 md:bottom-6 md:left-auto md:w-80"
+          >
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2 id="whatsapp-location-title" className="text-base font-bold text-[#174e53]">
+                Choose WhatsApp location
+              </h2>
+              <button
+                type="button"
+                onClick={() => setWhatsappOpen(false)}
+                aria-label="Close"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#e9f9f7] text-lg text-[#29696d]"
+              >
+                ×
+              </button>
+            </div>
+            <div className="space-y-2">
+              {whatsappContacts.map((contact) => (
+                <a
+                  key={contact.location}
+                  href={contact.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setWhatsappOpen(false)}
+                  className="flex items-center gap-3 rounded-xl bg-[#128c4a] px-4 py-3 text-white transition-colors hover:bg-[#0d713b]"
+                >
+                  <WhatsAppIcon />
+                  <span>
+                    <strong className="block text-sm">{contact.location}</strong>
+                    <span className="block text-xs text-white/85">{contact.number}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
