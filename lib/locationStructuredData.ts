@@ -7,9 +7,9 @@ export const locationStructuredData: Record<string, Record<string, unknown>[]> =
     {
       "@context": "https://schema.org",
       "@type": "Dentist",
-      "@id": "https://elitedentalstudio.co.in/kannur/#dentist",
+      "@id": "https://elitedentalstudio.co.in/kannur#dentist",
       name: "Elite Dental Studio Kannur",
-      url: "https://elitedentalstudio.co.in/kannur/",
+      url: "https://elitedentalstudio.co.in/kannur",
       logo: "https://elitedentalstudio.co.in/wp-content/uploads/2022/12/Elite-Dental-Studio-Logo.png",
       image:
         "https://elitedentalstudio.co.in/wp-content/uploads/2022/12/Elite-Dental-Studio-Logo.png",
@@ -108,9 +108,9 @@ export const locationStructuredData: Record<string, Record<string, unknown>[]> =
     {
       "@context": "https://schema.org",
       "@type": "Dentist",
-      "@id": "https://elitedentalstudio.co.in/kochi/#dentist",
+      "@id": "https://elitedentalstudio.co.in/kochi#dentist",
       name: "Elite Dental Studio Kochi",
-      url: "https://elitedentalstudio.co.in/kochi/",
+      url: "https://elitedentalstudio.co.in/kochi",
       logo: "https://elitedentalstudio.co.in/wp-content/uploads/2022/12/Elite-Dental-Studio-Logo.png",
       image:
         "https://elitedentalstudio.co.in/wp-content/uploads/2023/01/Elite_Dental_Clinic_Kochi_01.webp",
@@ -245,9 +245,9 @@ export const locationStructuredData: Record<string, Record<string, unknown>[]> =
     {
       "@context": "https://schema.org",
       "@type": "Dentist",
-      "@id": "https://elitedentalstudio.co.in/calicut/#dentist",
+      "@id": "https://elitedentalstudio.co.in/calicut#dentist",
       name: "Elite Dental Studio Calicut",
-      url: "https://elitedentalstudio.co.in/calicut/",
+      url: "https://elitedentalstudio.co.in/calicut",
       logo: "https://elitedentalstudio.co.in/wp-content/uploads/2022/12/Elite-Dental-Studio-Logo.png",
       image:
         "https://elitedentalstudio.co.in/wp-content/uploads/2023/01/Elite_Dental_Clinic_Clt_01.webp",
