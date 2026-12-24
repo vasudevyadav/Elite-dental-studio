@@ -106,6 +106,8 @@ export function formatBlogDate(value: string): string {
 
 export function sanitizeWordPressHtml(html: string): string {
   const safeHtml = sanitizeHtml(normalizeCmsMediaUrl(html), {
+    textFilter: (text) =>
+      text.replace(/(?<!\d)(?:\+91(?:\s|&nbsp;)*)?9983868366(?!\d)/g, "+91 9048 611 911"),
     allowedTags: [
       ...sanitizeHtml.defaults.allowedTags,
       "img",
@@ -131,7 +133,13 @@ export function sanitizeWordPressHtml(html: string): string {
         tagName: "a",
         attribs: {
           ...attribs,
-          ...(attribs.href ? { href: normalizeInternalHref(attribs.href) } : {}),
+          ...(attribs.href
+            ? {
+                href: /^tel:(?:\+?91)?9983868366$/i.test(attribs.href.replace(/\s/g, ""))
+                  ? "tel:+919048611911"
+                  : normalizeInternalHref(attribs.href),
+              }
+            : {}),
           ...(attribs.target === "_blank" ? { rel: "noopener noreferrer" } : {}),
         },
       }),
