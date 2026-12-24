@@ -59,3 +59,38 @@ export const siteRedirects = [
     destination: "/our-dental-office",
   },
 ];
+
+const redirectDestinations = new Map(
+  siteRedirects.map(({ source, destination }) => [source, destination]),
+);
+
+export function getServiceHref(slug: string): string {
+  const path = `/service/${slug}`;
+  if (slug === "dental-fillings") return "/service";
+  return redirectDestinations.get(path) ?? path;
+}
+
+export function normalizeInternalHref(href: string): string {
+  if (!/^(?:https?:\/\/|\/)/i.test(href)) return href;
+
+  try {
+    const url = new URL(href, "https://elitedentalstudio.co.in");
+    if (!["elitedentalstudio.co.in", "www.elitedentalstudio.co.in"].includes(url.hostname)) {
+      return href;
+    }
+
+    const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+    const serviceSlug = path.match(/^\/services?\/([^/]+)$/)?.[1];
+    url.pathname =
+      redirectDestinations.get(path) ??
+      (serviceSlug ? getServiceHref(serviceSlug) : path === "/services" ? "/service" : path);
+    if (url.protocol === "http:") url.protocol = "https:";
+    url.hostname = "elitedentalstudio.co.in";
+
+    return href.startsWith("http://") || href.startsWith("https://")
+      ? url.toString()
+      : `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return href;
+  }
+}

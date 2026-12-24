@@ -6,6 +6,7 @@ import Link from "next/link";
 import { openConsultationPopup } from "@/lib/consultationPopup";
 import { isLocationSpecificServiceSlug, isMainClinic } from "@/lib/clinics";
 import { getSharedApiJson } from "@/lib/clientApi";
+import { getServiceHref } from "@/lib/siteRedirects";
 
 type DropdownName = "treatments" | "clinic";
 
@@ -220,7 +221,7 @@ export default function Navbar() {
             .map((service) => ({
               label: service.title,
               description: service.shortDescription || "Explore this dental treatment",
-              href: `/service/${service.slug}`,
+              href: getServiceHref(service.slug),
             })),
         );
       } catch (error) {
