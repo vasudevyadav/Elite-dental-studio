@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { isLocationSpecificServiceSlug } from "@/lib/clinics";
 import { getSharedApiJson } from "@/lib/clientApi";
+import { getServiceHref } from "@/lib/siteRedirects";
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
@@ -42,7 +43,7 @@ const fallbackServices = [
 ].map((name, index) => ({ name, slug: serviceSlugs[index] }));
 
 const clinics = [
-  { name: "Dental Clinic in Calicut", href: "/" },
+  { name: "Dental Clinic in Calicut", href: "/calicut" },
   { name: "Dental Clinic in Kochi", href: "/kochi" },
   { name: "Dental Clinic in kannur", href: "/kannur" },
   { name: "Dental Clinic in Coimbatore", href: "/coimbatore" },
@@ -185,7 +186,7 @@ export default function Footer() {
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    href={`/service/${service.slug}`}
+                    href={getServiceHref(service.slug)}
                     className="smooth-hover link-hover hover:text-dent-accent text-base font-medium text-white/92"
                   >
                     {service.name}

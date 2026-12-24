@@ -1,4 +1,5 @@
 import type { GetServerSideProps } from "next";
+import Link from "next/link";
 import BlogDirectory from "@/components/BlogDirectory";
 import BookAppointmentSection from "@/components/BookAppointmentSection";
 import FAQSection from "@/components/FAQSection";
@@ -22,6 +23,20 @@ export default function BlogPage({ data, initialCategory }: Props) {
       )}
     >
       <BlogDirectory posts={data.items} initialCategory={initialCategory} />
+      {initialCategory === "All" && data.items.length > 0 && (
+        <details className="mx-auto mb-10 max-w-7xl px-5 sm:px-8 lg:px-12">
+          <summary className="cursor-pointer font-semibold">Browse all articles</summary>
+          <ul className="mt-4 space-y-2">
+            {data.items.map((post) => (
+              <li key={post.slug}>
+                <Link href={`/${post.slug}`} prefetch={false} className="underline">
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <FAQSection />
       <BookAppointmentSection />
     </SitePage>

@@ -29,7 +29,6 @@ const requiredDynamicPaths = [
   "/pediatric-dental-clinic-in-coimbatore",
   "/service/dental-braces-treatment-in-coimbatore",
   "/service/dental-implants-treatment-in-coimbatore",
-  "/service/wisdom-teeth-removal-in-coimbatore",
   "/service/smile-makeover-treatment-in-coimbatore",
   "/service/laser-dental-clinic-in-coimbatore",
   "/service/cosmetic-dentist-in-coimbatore",
@@ -63,6 +62,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 
   // Redirecting legacy URLs are not canonical and must not be advertised to crawlers.
   siteRedirects.forEach(({ source }) => paths.delete(source));
+  paths.delete("/service/wisdom-teeth-removal-in-coimbatore");
 
   const urls = Array.from(paths)
     .map(([path, lastModified]) => {

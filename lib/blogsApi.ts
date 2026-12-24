@@ -2,6 +2,7 @@ import sanitizeHtml from "sanitize-html";
 import { getEdsApiBaseUrl } from "@/lib/apiConfig";
 import { dedupeInFlight, fetchWithTimeout } from "@/lib/serverFetch";
 import { normalizeCmsMediaUrl, normalizeCmsMediaUrls } from "@/lib/cmsMedia";
+import { normalizeInternalHref } from "@/lib/siteRedirects";
 
 export type BlogCategory = { name: string; slug: string };
 export type BlogApiPost = {
@@ -130,6 +131,7 @@ export function sanitizeWordPressHtml(html: string): string {
         tagName: "a",
         attribs: {
           ...attribs,
+          ...(attribs.href ? { href: normalizeInternalHref(attribs.href) } : {}),
           ...(attribs.target === "_blank" ? { rel: "noopener noreferrer" } : {}),
         },
       }),
