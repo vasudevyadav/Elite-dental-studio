@@ -12,16 +12,16 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
     "@graph": [
       {
         "@type": "MedicalWebPage",
-        "@id": "https://elitedentalstudio.co.in/service/laser-dentistry/#webpage",
-        url: "https://elitedentalstudio.co.in/service/laser-dentistry/",
+        "@id": "https://elitedentalstudio.co.in/service/laser-dentistry#webpage",
+        url: "https://elitedentalstudio.co.in/service/laser-dentistry",
         name: "Dental Laser Treatment in Kerala | Elite Dental Studio",
         description:
           "Explore dental laser treatment at Elite Dental Studio. Laser-assisted gum treatment, gingivectomy, gum depigmentation and soft tissue procedures are offered following clinical assessment.",
         about: {
-          "@id": "https://elitedentalstudio.co.in/service/laser-dentistry/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/laser-dentistry#procedure",
         },
         mainEntity: {
-          "@id": "https://elitedentalstudio.co.in/service/laser-dentistry/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/laser-dentistry#procedure",
         },
         publisher: {
           "@id": "https://elitedentalstudio.co.in/#organization",
@@ -35,12 +35,12 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
         telephone: ["+91 9745072555", "+91 9567124888", "+91 9645874777", "+91 9633694999"],
         medicalSpecialty: "https://schema.org/Dentistry",
         availableService: {
-          "@id": "https://elitedentalstudio.co.in/service/laser-dentistry/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/laser-dentistry#procedure",
         },
       },
       {
         "@type": "MedicalProcedure",
-        "@id": "https://elitedentalstudio.co.in/service/laser-dentistry/#procedure",
+        "@id": "https://elitedentalstudio.co.in/service/laser-dentistry#procedure",
         name: "Laser Dentistry",
         alternateName: "Dental Laser Treatment",
         procedureType: "https://schema.org/NoninvasiveProcedure",
@@ -55,7 +55,7 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
           "@id": "https://elitedentalstudio.co.in/#organization",
         },
         mainEntityOfPage: {
-          "@id": "https://elitedentalstudio.co.in/service/laser-dentistry/#webpage",
+          "@id": "https://elitedentalstudio.co.in/service/laser-dentistry#webpage",
         },
       },
     ],
@@ -581,8 +581,8 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
       },
       {
         "@type": "MedicalWebPage",
-        "@id": "https://elitedentalstudio.co.in/service/prosthodontics/#webpage",
-        url: "https://elitedentalstudio.co.in/service/prosthodontics/",
+        "@id": "https://elitedentalstudio.co.in/service/prosthodontics#webpage",
+        url: "https://elitedentalstudio.co.in/service/prosthodontics",
         name: "Prosthodontics | Elite Dental Studio",
         description:
           "Explore prosthodontic treatments at Elite Dental Studio, including dental crowns, bridges, dentures, implant-supported restorations and full mouth rehabilitation.",
@@ -591,15 +591,15 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
           "@id": "https://elitedentalstudio.co.in/#organization",
         },
         about: {
-          "@id": "https://elitedentalstudio.co.in/service/prosthodontics/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/prosthodontics#procedure",
         },
         mainEntity: {
-          "@id": "https://elitedentalstudio.co.in/service/prosthodontics/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/prosthodontics#procedure",
         },
       },
       {
         "@type": "MedicalProcedure",
-        "@id": "https://elitedentalstudio.co.in/service/prosthodontics/#procedure",
+        "@id": "https://elitedentalstudio.co.in/service/prosthodontics#procedure",
         name: "Prosthodontic Treatment",
         alternateName: [
           "Prosthodontics",
@@ -634,8 +634,8 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
       },
       {
         "@type": "MedicalWebPage",
-        "@id": "https://elitedentalstudio.co.in/service/orthodontics/#webpage",
-        url: "https://elitedentalstudio.co.in/service/orthodontics/",
+        "@id": "https://elitedentalstudio.co.in/service/orthodontics#webpage",
+        url: "https://elitedentalstudio.co.in/service/orthodontics",
         name: "Orthodontics | Elite Dental Studio",
         description:
           "Explore orthodontic treatments at Elite Dental Studio, including metal braces, ceramic braces, clear aligners, bite correction and retainers for teeth alignment.",
@@ -644,15 +644,15 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
           "@id": "https://elitedentalstudio.co.in/#organization",
         },
         about: {
-          "@id": "https://elitedentalstudio.co.in/service/orthodontics/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/orthodontics#procedure",
         },
         mainEntity: {
-          "@id": "https://elitedentalstudio.co.in/service/orthodontics/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/orthodontics#procedure",
         },
       },
       {
         "@type": "MedicalProcedure",
-        "@id": "https://elitedentalstudio.co.in/service/orthodontics/#procedure",
+        "@id": "https://elitedentalstudio.co.in/service/orthodontics#procedure",
         name: "Orthodontic Treatment",
         alternateName: ["Orthodontics", "Dental Braces", "Teeth Alignment", "Bite Correction"],
         procedureType: "https://schema.org/NoninvasiveProcedure",
@@ -681,8 +681,8 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
       },
       {
         "@type": "MedicalWebPage",
-        "@id": "https://elitedentalstudio.co.in/service/cosmetic-treatments/#webpage",
-        url: "https://elitedentalstudio.co.in/service/cosmetic-treatments/",
+        "@id": "https://elitedentalstudio.co.in/service/cosmetic-treatments#webpage",
+        url: "https://elitedentalstudio.co.in/service/cosmetic-treatments",
         name: "Cosmetic Dental Treatments | Elite Dental Studio",
         description:
           "Discover cosmetic dental treatments at Elite Dental Studio, including professional teeth whitening, dental veneers, composite bonding and smile designing.",
@@ -691,15 +691,15 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
           "@id": "https://elitedentalstudio.co.in/#organization",
         },
         about: {
-          "@id": "https://elitedentalstudio.co.in/service/cosmetic-treatments/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/cosmetic-treatments#procedure",
         },
         mainEntity: {
-          "@id": "https://elitedentalstudio.co.in/service/cosmetic-treatments/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/cosmetic-treatments#procedure",
         },
       },
       {
         "@type": "MedicalProcedure",
-        "@id": "https://elitedentalstudio.co.in/service/cosmetic-treatments/#procedure",
+        "@id": "https://elitedentalstudio.co.in/service/cosmetic-treatments#procedure",
         name: "Cosmetic Dental Treatment",
         alternateName: [
           "Cosmetic Dentistry",
@@ -734,8 +734,8 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
       },
       {
         "@type": "MedicalWebPage",
-        "@id": "https://elitedentalstudio.co.in/service/restorative-dentistry/#webpage",
-        url: "https://elitedentalstudio.co.in/service/restorative-dentistry/",
+        "@id": "https://elitedentalstudio.co.in/service/restorative-dentistry#webpage",
+        url: "https://elitedentalstudio.co.in/service/restorative-dentistry",
         name: "Restorative Dentistry | Elite Dental Studio",
         description:
           "Explore restorative dentistry at Elite Dental Studio, including tooth-coloured fillings, dental crowns, inlays, onlays and full mouth rehabilitation to restore damaged teeth and their function.",
@@ -744,15 +744,15 @@ export const serviceStructuredData: Record<string, ServiceStructuredData> = {
           "@id": "https://elitedentalstudio.co.in/#organization",
         },
         about: {
-          "@id": "https://elitedentalstudio.co.in/service/restorative-dentistry/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/restorative-dentistry#procedure",
         },
         mainEntity: {
-          "@id": "https://elitedentalstudio.co.in/service/restorative-dentistry/#procedure",
+          "@id": "https://elitedentalstudio.co.in/service/restorative-dentistry#procedure",
         },
       },
       {
         "@type": "MedicalProcedure",
-        "@id": "https://elitedentalstudio.co.in/service/restorative-dentistry/#procedure",
+        "@id": "https://elitedentalstudio.co.in/service/restorative-dentistry#procedure",
         name: "Restorative Dental Treatment",
         alternateName: [
           "Restorative Dentistry",

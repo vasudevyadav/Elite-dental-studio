@@ -64,10 +64,16 @@ const redirectDestinations = new Map(
   siteRedirects.map(({ source, destination }) => [source, destination]),
 );
 
+// Audit destinations for internal links. These do not add server redirects.
+const auditedServiceLinkDestinations = new Map([
+  ["dental-fillings", "/"],
+  ["dental-crown-in-coimbatore", "/"],
+  ["wisdom-teeth-removal-in-coimbatore", "/"],
+]);
+
 export function getServiceHref(slug: string): string {
   const path = `/service/${slug}`;
-  if (slug === "dental-fillings") return "/service";
-  return redirectDestinations.get(path) ?? path;
+  return auditedServiceLinkDestinations.get(slug) ?? redirectDestinations.get(path) ?? path;
 }
 
 export function normalizeInternalHref(href: string): string {
@@ -87,7 +93,7 @@ export function normalizeInternalHref(href: string): string {
     if (url.protocol === "http:") url.protocol = "https:";
     url.hostname = "elitedentalstudio.co.in";
 
-    return href.startsWith("http://") || href.startsWith("https://")
+    return /^(?:https?:)?\/\//i.test(href)
       ? url.toString()
       : `${url.pathname}${url.search}${url.hash}`;
   } catch {
