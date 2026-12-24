@@ -64,14 +64,10 @@ const redirectDestinations = new Map(
   siteRedirects.map(({ source, destination }) => [source, destination]),
 );
 
-const serviceLinkDestinations: Record<string, string> = {
-  "clear-aligners-treatment": "/service/clear-aligners",
-  "dental-fillings": "/service",
-  periodontics: "/service/gum-treatement",
-};
-
 export function getServiceHref(slug: string): string {
-  return serviceLinkDestinations[slug] ?? `/service/${slug}`;
+  const path = `/service/${slug}`;
+  if (slug === "dental-fillings") return "/service";
+  return redirectDestinations.get(path) ?? path;
 }
 
 export function normalizeInternalHref(href: string): string {
